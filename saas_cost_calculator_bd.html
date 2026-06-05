@@ -1,0 +1,354 @@
+
+<style>
+*{box-sizing:border-box}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+.stage-tabs{display:flex;gap:6px;margin-bottom:1.5rem;flex-wrap:wrap}
+.stab{font-size:12px;padding:6px 14px;border-radius:20px;cursor:pointer;border:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);color:var(--color-text-secondary);transition:all .15s;font-weight:400}
+.stab.active{background:var(--color-background-info);color:var(--color-text-info);border-color:var(--color-border-info);font-weight:500}
+.stage-panel{display:none}
+.stage-panel.active{display:block}
+.totals{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1.5rem}
+.tot-card{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px;text-align:center}
+.tot-lbl{font-size:11px;color:var(--color-text-secondary);margin-bottom:4px}
+.tot-val{font-size:20px;font-weight:500;color:var(--color-text-primary)}
+.tot-sub{font-size:11px;color:var(--color-text-tertiary);margin-top:2px}
+.cost-table{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:1rem}
+.cost-table th{text-align:left;padding:7px 10px;font-size:11px;font-weight:500;color:var(--color-text-secondary);border-bottom:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary)}
+.cost-table td{padding:8px 10px;border-bottom:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary);vertical-align:top}
+.cost-table tr:last-child td{border-bottom:none}
+.cost-table .cat{font-size:10px;color:var(--color-text-tertiary);display:block;margin-top:1px}
+.cost-table .amt{font-weight:500;white-space:nowrap;text-align:right}
+.cost-table .amtbdt{font-size:11px;color:var(--color-text-secondary);white-space:nowrap;text-align:right}
+.cost-table .free{color:#1D9E75;font-weight:500}
+.row-group td{background:var(--color-background-secondary);font-size:11px;font-weight:500;color:var(--color-text-secondary);padding:5px 10px}
+.note-box{background:var(--color-background-warning);border-radius:var(--border-radius-md);padding:10px 12px;font-size:12px;color:var(--color-text-warning);margin-bottom:1rem;display:flex;gap:8px;align-items:flex-start;line-height:1.5}
+.note-box i{font-size:14px;flex-shrink:0;margin-top:1px}
+.tip-box{background:var(--color-background-success);border-radius:var(--border-radius-md);padding:10px 12px;font-size:12px;color:var(--color-text-success);margin-bottom:1rem;display:flex;gap:8px;align-items:flex-start;line-height:1.5}
+.tip-box i{font-size:14px;flex-shrink:0;margin-top:1px}
+.variable-section{margin-bottom:1.5rem}
+.var-title{font-size:12px;font-weight:500;color:var(--color-text-primary);margin:0 0 10px}
+.var-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:12px}
+.var-label{color:var(--color-text-secondary);min-width:130px}
+.var-val{font-weight:500;color:var(--color-text-primary);min-width:80px;text-align:right}
+.bar-bg{flex:1;height:6px;background:var(--color-border-tertiary);border-radius:3px;overflow:hidden}
+.bar-fg{height:100%;border-radius:3px;background:#378ADD;transition:width .3s}
+.next-btns{display:flex;gap:8px;flex-wrap:wrap;padding-top:12px;border-top:0.5px solid var(--color-border-tertiary);margin-top:4px}
+</style>
+
+<h2 class="sr-only">Interactive cost calculator for Bangladesh EdTech SaaS — showing monthly and one-time costs across three stages: pre-launch setup, MVP with 0–20 institutions, and growth with 20–100 institutions.</h2>
+
+<div style="padding:1rem 0">
+
+<div class="stage-tabs">
+  <button class="stab active" data-stage="setup">Pre-launch setup</button>
+  <button class="stab" data-stage="mvp">MVP stage (0–20 institutions)</button>
+  <button class="stab" data-stage="growth">Growth stage (20–100 institutions)</button>
+</div>
+
+<div id="setup" class="stage-panel active">
+  <div class="totals">
+    <div class="tot-card">
+      <div class="tot-lbl">One-time setup cost</div>
+      <div class="tot-val">৳8,500–13,000</div>
+      <div class="tot-sub">~$75–115 USD</div>
+    </div>
+    <div class="tot-card">
+      <div class="tot-lbl">First month recurring</div>
+      <div class="tot-val">৳4,500–6,500</div>
+      <div class="tot-sub">~$40–58 USD/mo</div>
+    </div>
+    <div class="tot-card">
+      <div class="tot-lbl">Total to go live</div>
+      <div class="tot-val">৳13,000–20,000</div>
+      <div class="tot-sub">First month all-in</div>
+    </div>
+  </div>
+
+  <table class="cost-table">
+    <thead><tr><th>Item</th><th style="text-align:right">USD/yr</th><th style="text-align:right">BDT/yr</th></tr></thead>
+    <tbody>
+      <tr><td colspan="3" class="row-group">Domain & branding (one-time / annual)</td></tr>
+      <tr>
+        <td>.com domain <span class="cat">Namecheap বা Porkbun — best price</span></td>
+        <td class="amt">$10/yr</td>
+        <td class="amtbdt">~৳1,100</td>
+      </tr>
+      <tr>
+        <td>.com.bd domain <span class="cat">Optional — local credibility এর জন্য</span></td>
+        <td class="amt">$20/yr</td>
+        <td class="amtbdt">~৳2,200</td>
+      </tr>
+      <tr>
+        <td>SSL certificate <span class="cat">Cloudflare free SSL — আলাদা কিনতে হবে না</span></td>
+        <td class="amt free">FREE</td>
+        <td class="amtbdt free">৳0</td>
+      </tr>
+      <tr><td colspan="3" class="row-group">Dev tools (free tiers কাজে লাগাও)</td></tr>
+      <tr>
+        <td>GitHub (code hosting) <span class="cat">Free tier — private repo সহ</span></td>
+        <td class="amt free">FREE</td>
+        <td class="amtbdt free">৳0</td>
+      </tr>
+      <tr>
+        <td>Figma (UI design) <span class="cat">Free tier — 3 projects এর জন্য যথেষ্ট</span></td>
+        <td class="amt free">FREE</td>
+        <td class="amtbdt free">৳0</td>
+      </tr>
+      <tr>
+        <td>Sentry error tracking <span class="cat">Free tier — 5k errors/mo</span></td>
+        <td class="amt free">FREE</td>
+        <td class="amtbdt free">৳0</td>
+      </tr>
+      <tr>
+        <td>Postman API testing <span class="cat">Free tier</span></td>
+        <td class="amt free">FREE</td>
+        <td class="amtbdt free">৳0</td>
+      </tr>
+      <tr><td colspan="3" class="row-group">Email (transactional — OTP, receipt, welcome)</td></tr>
+      <tr>
+        <td>Resend.com <span class="cat">3,000 emails/mo free — পরে $20/mo</span></td>
+        <td class="amt free">FREE (3k/mo)</td>
+        <td class="amtbdt free">৳0 শুরুতে</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="tip-box"><i class="ti ti-bulb" aria-hidden="true"></i><span>Setup এ মোট one-time cost শুধু domain — বাকি সব free tier দিয়ে চলে। .com.bd optional, first launch এ শুধু .com নিলেই হবে। Total setup: মাত্র ৳1,100–3,300।</span></div>
+</div>
+
+<div id="mvp" class="stage-panel">
+  <div class="totals">
+    <div class="tot-card">
+      <div class="tot-lbl">Monthly infra cost</div>
+      <div class="tot-val">৳4,500–7,000</div>
+      <div class="tot-sub">$40–62/mo</div>
+    </div>
+    <div class="tot-card">
+      <div class="tot-lbl">Per SMS cost</div>
+      <div class="tot-val">৳0.30–0.45</div>
+      <div class="tot-sub">BulkSMSBD rate</div>
+    </div>
+    <div class="tot-card">
+      <div class="tot-lbl">Break-even institutions</div>
+      <div class="tot-val">4–6 টা</div>
+      <div class="tot-sub">৳1,000/mo pricing এ</div>
+    </div>
+  </div>
+
+  <table class="cost-table">
+    <thead><tr><th>Item</th><th style="text-align:right">$/mo</th><th style="text-align:right">৳/mo</th></tr></thead>
+    <tbody>
+      <tr><td colspan="3" class="row-group">Hosting — DigitalOcean Singapore</td></tr>
+      <tr>
+        <td>App server (2 vCPU, 4GB RAM) <span class="cat">Next.js + FastAPI — 20 institution এর জন্য যথেষ্ট</span></td>
+        <td class="amt">$24/mo</td>
+        <td class="amtbdt">~৳2,700</td>
+      </tr>
+      <tr>
+        <td>Managed PostgreSQL (1GB) <span class="cat">Automated backup, failover সহ</span></td>
+        <td class="amt">$15/mo</td>
+        <td class="amtbdt">~৳1,680</td>
+      </tr>
+      <tr>
+        <td>Managed Redis (1GB) <span class="cat">Session, cache, Celery broker</span></td>
+        <td class="amt">$15/mo</td>
+        <td class="amtbdt">~৳1,680</td>
+      </tr>
+      <tr>
+        <td><strong>Subtotal — core infra</strong></td>
+        <td class="amt"><strong>$54/mo</strong></td>
+        <td class="amtbdt"><strong>~৳6,050</strong></td>
+      </tr>
+      <tr><td colspan="3" class="row-group">Cheaper alternative — Hetzner (recommended)</td></tr>
+      <tr>
+        <td>Hetzner CX22 server (2 vCPU, 4GB) <span class="cat">Self-managed PostgreSQL + Redis on same server</span></td>
+        <td class="amt">$6/mo</td>
+        <td class="amtbdt">~৳670</td>
+      </tr>
+      <tr>
+        <td>Hetzner volume (20GB storage) <span class="cat">Database files এর জন্য</span></td>
+        <td class="amt">$2/mo</td>
+        <td class="amtbdt">~৳225</td>
+      </tr>
+      <tr>
+        <td><strong>Subtotal — Hetzner MVP</strong> <span class="cat">Manual backup নিজে করতে হবে</span></td>
+        <td class="amt"><strong>$8/mo</strong></td>
+        <td class="amtbdt"><strong>~৳900</strong></td>
+      </tr>
+      <tr><td colspan="3" class="row-group">Storage & CDN</td></tr>
+      <tr>
+        <td>Cloudflare R2 storage <span class="cat">Photos, PDFs, marksheets — 10GB free</span></td>
+        <td class="amt free">FREE (10GB)</td>
+        <td class="amtbdt free">৳0</td>
+      </tr>
+      <tr>
+        <td>Cloudflare CDN + DNS <span class="cat">Free forever — DDoS protection সহ</span></td>
+        <td class="amt free">FREE</td>
+        <td class="amtbdt free">৳0</td>
+      </tr>
+      <tr><td colspan="3" class="row-group">Communication</td></tr>
+      <tr>
+        <td>BulkSMSBD SMS <span class="cat">~5,000 SMS/mo estimate (20 institutions × 250 SMS)</span></td>
+        <td class="amt">~$13/mo</td>
+        <td class="amtbdt">~৳1,500</td>
+      </tr>
+      <tr>
+        <td>Firebase FCM push <span class="cat">Unlimited push — completely free</span></td>
+        <td class="amt free">FREE</td>
+        <td class="amtbdt free">৳0</td>
+      </tr>
+      <tr>
+        <td>Resend email (3k/mo) <span class="cat">OTP, receipts, welcome mail</span></td>
+        <td class="amt free">FREE</td>
+        <td class="amtbdt free">৳0</td>
+      </tr>
+      <tr><td colspan="3" class="row-group">Monitoring & tools</td></tr>
+      <tr>
+        <td>Uptime Robot <span class="cat">50 monitors free — downtime alert</span></td>
+        <td class="amt free">FREE</td>
+        <td class="amtbdt free">৳0</td>
+      </tr>
+      <tr>
+        <td>Sentry error tracking <span class="cat">Free tier — 5k errors/mo</span></td>
+        <td class="amt free">FREE</td>
+        <td class="amtbdt free">৳0</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="variable-section">
+    <p class="var-title">Monthly total estimate by server choice</p>
+    <div class="var-row">
+      <span class="var-label">Hetzner (cheapest)</span>
+      <div class="bar-bg"><div class="bar-fg" style="width:18%;background:#1D9E75"></div></div>
+      <span class="var-val">~৳2,400/mo</span>
+    </div>
+    <div class="var-row">
+      <span class="var-label">DigitalOcean (easier)</span>
+      <div class="bar-bg"><div class="bar-fg" style="width:52%;background:#378ADD"></div></div>
+      <span class="var-val">~৳7,500/mo</span>
+    </div>
+    <div class="var-row">
+      <span class="var-label">AWS (overkill)</span>
+      <div class="bar-bg"><div class="bar-fg" style="width:100%;background:#E24B4A"></div></div>
+      <span class="var-val">~৳15,000+/mo</span>
+    </div>
+  </div>
+
+  <div class="note-box"><i class="ti ti-alert-triangle" aria-hidden="true"></i><span>Payment gateway cost আলাদা — SSLCommerz নেয় transaction এর 1.5–2.5%। এটা তোমার infrastructure cost না, তুমি এটা institution এর কাছ থেকে pass-through করবে বা pricing এ add করবে।</span></div>
+  <div class="tip-box"><i class="ti ti-bulb" aria-hidden="true"></i><span>Hetzner recommendation: MVP তে Hetzner CX22 দিয়ে শুরু করো। ৳900/mo তে চলবে। Revenue আসলে DigitalOcean Managed DB এ move করো — backup, failover automatic হয়ে যাবে।</span></div>
+</div>
+
+<div id="growth" class="stage-panel">
+  <div class="totals">
+    <div class="tot-card">
+      <div class="tot-lbl">Monthly infra cost</div>
+      <div class="tot-val">৳18,000–28,000</div>
+      <div class="tot-sub">$160–250/mo</div>
+    </div>
+    <div class="tot-card">
+      <div class="tot-lbl">Monthly revenue (est.)</div>
+      <div class="tot-val">৳1.2–3 লাখ</div>
+      <div class="tot-sub">60 inst × ৳2,000–5,000</div>
+    </div>
+    <div class="tot-card">
+      <div class="tot-lbl">Infra / revenue ratio</div>
+      <div class="tot-val">8–15%</div>
+      <div class="tot-sub">Healthy SaaS margin</div>
+    </div>
+  </div>
+
+  <table class="cost-table">
+    <thead><tr><th>Item</th><th style="text-align:right">$/mo</th><th style="text-align:right">৳/mo</th></tr></thead>
+    <tbody>
+      <tr><td colspan="3" class="row-group">Upgraded hosting — DigitalOcean</td></tr>
+      <tr>
+        <td>App servers ×2 (load balanced) <span class="cat">4 vCPU, 8GB each — zero downtime deploy</span></td>
+        <td class="amt">$96/mo</td>
+        <td class="amtbdt">~৳10,750</td>
+      </tr>
+      <tr>
+        <td>Managed PostgreSQL (4GB) <span class="cat">Read replica সহ</span></td>
+        <td class="amt">$50/mo</td>
+        <td class="amtbdt">~৳5,600</td>
+      </tr>
+      <tr>
+        <td>Managed Redis (2GB) <span class="cat">HA mode</span></td>
+        <td class="amt">$30/mo</td>
+        <td class="amtbdt">~৳3,360</td>
+      </tr>
+      <tr>
+        <td>Load balancer <span class="cat">DigitalOcean managed LB</span></td>
+        <td class="amt">$12/mo</td>
+        <td class="amtbdt">~৳1,340</td>
+      </tr>
+      <tr><td colspan="3" class="row-group">Storage & media</td></tr>
+      <tr>
+        <td>Cloudflare R2 (100GB) <span class="cat">Photos, PDFs, recorded classes — $0.015/GB</span></td>
+        <td class="amt">$1.5/mo</td>
+        <td class="amtbdt">~৳168</td>
+      </tr>
+      <tr><td colspan="3" class="row-group">Communication at scale</td></tr>
+      <tr>
+        <td>BulkSMSBD (~50,000 SMS/mo) <span class="cat">100 inst × 500 SMS average</span></td>
+        <td class="amt">~$67/mo</td>
+        <td class="amtbdt">~৳7,500</td>
+      </tr>
+      <tr>
+        <td>Resend email (paid — 50k/mo) <span class="cat">receipts, reminders, reports</span></td>
+        <td class="amt">$20/mo</td>
+        <td class="amtbdt">~৳2,240</td>
+      </tr>
+      <tr><td colspan="3" class="row-group">Monitoring (paid tiers)</td></tr>
+      <tr>
+        <td>Sentry (50k errors/mo) <span class="cat">Performance monitoring সহ</span></td>
+        <td class="amt">$26/mo</td>
+        <td class="amtbdt">~৳2,910</td>
+      </tr>
+      <tr>
+        <td>Better Uptime / PagerDuty <span class="cat">On-call alert</span></td>
+        <td class="amt">$20/mo</td>
+        <td class="amtbdt">~৳2,240</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="variable-section">
+    <p class="var-title">Revenue vs infra cost projection</p>
+    <div class="var-row">
+      <span class="var-label">Infra cost</span>
+      <div class="bar-bg"><div class="bar-fg" style="width:15%;background:#E24B4A"></div></div>
+      <span class="var-val">~৳36,000/mo</span>
+    </div>
+    <div class="var-row">
+      <span class="var-label">Revenue (60 inst)</span>
+      <div class="bar-bg"><div class="bar-fg" style="width:60%;background:#1D9E75"></div></div>
+      <span class="var-val">~৳1.8 লাখ/mo</span>
+    </div>
+    <div class="var-row">
+      <span class="var-label">Revenue (100 inst)</span>
+      <div class="bar-bg"><div class="bar-fg" style="width:100%;background:#1D9E75"></div></div>
+      <span class="var-val">~৳3 লাখ/mo</span>
+    </div>
+  </div>
+
+  <div class="tip-box"><i class="ti ti-trending-up" aria-hidden="true"></i><span>100 institution এ infra cost revenue এর ~12%। SaaS এর জন্য এটা excellent — industry benchmark হলো 15-25%। তোমার margin অনেক healthy থাকবে।</span></div>
+</div>
+
+<div class="next-btns">
+  <button onclick="sendPrompt('Pricing strategy Bangladesh এর জন্য কেমন হওয়া উচিত — freemium vs subscription model analyze করো')" style="font-size:12px;padding:7px 14px;cursor:pointer">Pricing strategy ↗</button>
+  <button onclick="sendPrompt('MVP তে কোন features রাখবো আর কোনগুলো পরে করবো — coaching center দিয়ে শুরু করলে')" style="font-size:12px;padding:7px 14px;cursor:pointer">MVP scope ↗</button>
+</div>
+
+</div>
+
+<script>
+document.querySelectorAll('.stab').forEach(b=>{
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.stab').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('.stage-panel').forEach(x=>x.classList.remove('active'));
+    this.classList.add('active');
+    document.getElementById(this.dataset.stage).classList.add('active');
+  });
+});
+</script>

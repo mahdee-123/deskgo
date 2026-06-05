@@ -1,0 +1,1019 @@
+<style>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  .tab-bar {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+    padding-bottom: 12px;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+  }
+  .tab-btn {
+    font-size: 12px;
+    padding: 6px 12px;
+    border-radius: var(--border-radius-md);
+    cursor: pointer;
+    border: 0.5px solid var(--color-border-tertiary);
+    background: var(--color-background-secondary);
+    color: var(--color-text-secondary);
+    transition: all 0.15s;
+  }
+  .tab-btn.active {
+    background: var(--color-background-info);
+    color: var(--color-text-info);
+    border-color: var(--color-border-info);
+  }
+  .inst-panel {
+    display: none;
+  }
+  .inst-panel.active {
+    display: block;
+  }
+  .panel-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1.25rem;
+  }
+  .panel-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--border-radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .panel-title {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    margin: 0;
+  }
+  .panel-sub {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    margin: 2px 0 0;
+  }
+  .modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 10px;
+    margin-bottom: 1.25rem;
+  }
+  .module-card {
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-lg);
+    padding: 12px 14px;
+  }
+  .module-card.core {
+    border-left: 3px solid #1d9e75;
+    border-radius: 0 var(--border-radius-lg) var(--border-radius-lg) 0;
+  }
+  .module-card.addon {
+    border-left: 3px solid #378add;
+    border-radius: 0 var(--border-radius-lg) var(--border-radius-lg) 0;
+  }
+  .module-card.unique {
+    border-left: 3px solid #7f77dd;
+    border-radius: 0 var(--border-radius-lg) var(--border-radius-lg) 0;
+  }
+  .module-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .module-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+  }
+  .badge {
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .badge-core {
+    background: #e1f5ee;
+    color: #085041;
+  }
+  .badge-addon {
+    background: #e6f1fb;
+    color: #0c447c;
+  }
+  .badge-unique {
+    background: #eeedfe;
+    color: #3c3489;
+  }
+  .feature-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .feature-list li {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    padding: 3px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+  }
+  .feature-list li:last-child {
+    border-bottom: none;
+  }
+  .feature-list li i {
+    font-size: 13px;
+    margin-top: 1px;
+    flex-shrink: 0;
+    color: var(--color-text-tertiary);
+  }
+  .shared-section {
+    background: var(--color-background-secondary);
+    border-radius: var(--border-radius-lg);
+    padding: 14px;
+    margin-bottom: 1.25rem;
+  }
+  .shared-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    margin: 0 0 10px;
+  }
+  .shared-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 6px;
+  }
+  .shared-item {
+    font-size: 11px;
+    color: var(--color-text-secondary);
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-md);
+    padding: 6px 8px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .shared-item i {
+    font-size: 13px;
+    color: var(--color-text-tertiary);
+  }
+  .legend {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-size: 11px;
+    color: var(--color-text-secondary);
+    margin-bottom: 1rem;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+  }
+  .next-btns {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding-top: 12px;
+    border-top: 0.5px solid var(--color-border-tertiary);
+    margin-top: 4px;
+  }
+</style>
+
+<h2 class="sr-only">
+  Interactive feature matrix for Bangladesh EdTech SaaS — showing core, add-on,
+  and institution-specific modules for coaching centers, schools, madrashas,
+  IELTS centers, job coaching, and the shared platform layer.
+</h2>
+
+<div style="padding: 1rem 0">
+  <div class="legend">
+    <span class="legend-item"
+      ><span class="legend-dot" style="background: #1d9e75"></span>Core module —
+      সবার দরকার</span
+    >
+    <span class="legend-item"
+      ><span class="legend-dot" style="background: #378add"></span>Add-on —
+      important but optional</span
+    >
+    <span class="legend-item"
+      ><span class="legend-dot" style="background: #7f77dd"></span>Unique — শুধু
+      এই institution type এর জন্য</span
+    >
+  </div>
+
+  <div class="tab-bar" id="tabs">
+    <button class="tab-btn active" data-tab="coaching">
+      <i class="ti ti-school" aria-hidden="true"></i> Coaching
+    </button>
+    <button class="tab-btn" data-tab="school">
+      <i class="ti ti-building" aria-hidden="true"></i> School / College
+    </button>
+    <button class="tab-btn" data-tab="madrasha">
+      <i class="ti ti-book" aria-hidden="true"></i> Madrasha
+    </button>
+    <button class="tab-btn" data-tab="ielts">
+      <i class="ti ti-language" aria-hidden="true"></i> IELTS / Spoken
+    </button>
+    <button class="tab-btn" data-tab="job">
+      <i class="ti ti-briefcase" aria-hidden="true"></i> Job / BCS Coaching
+    </button>
+    <button class="tab-btn" data-tab="platform">
+      <i class="ti ti-layers-intersect" aria-hidden="true"></i> Platform core
+    </button>
+  </div>
+
+  <div id="coaching" class="inst-panel active">
+    <div class="panel-header">
+      <div class="panel-icon" style="background: #e1f5ee">
+        <i class="ti ti-school" style="color: #085041" aria-hidden="true"></i>
+      </div>
+      <div>
+        <p class="panel-title">Coaching center</p>
+        <p class="panel-sub">
+          Academic, admission, HSC/SSC batch coaching — highest priority GTM
+          target
+        </p>
+      </div>
+    </div>
+    <div class="modules-grid">
+      <div class="module-card core">
+        <div class="module-head">
+          <span class="module-name"
+            ><i class="ti ti-users" aria-hidden="true"></i> Student & batch
+            management</span
+          ><span class="badge badge-core">Core</span>
+        </div>
+        <ul class="feature-list">
+          <li>
+            <i class="ti ti-check"></i>Student enrollment with photo, guardian
+            info
+          </li>
+          <li>
+            <i class="ti ti-check"></i>Batch creation by subject, shift, teacher
+          </li>
+          <li><i class="ti ti-check"></i>Seat capacity tracking per batch</li>
+          <li><i class="ti ti-check"></i>Student transfer between batches</li>
+          <li><i class="ti ti-check"></i>Re-enrollment & batch history</li>
+        </ul>
+      </div>
+      <div class="module-card core">
+        <div class="module-head">
+          <span class="module-name"
+            ><i class="ti ti-cash" aria-hidden="true"></i> Fee collection</span
+          ><span class="badge badge-core">Core</span>
+        </div>
+        <ul class="feature-list">
+          <li>
+            <i class="ti ti-check"></i>Monthly/one-time fee setup per batch
+          </li>
+          <li>
+            <i class="ti ti-check"></i>Bkash / Nagad / Rocket payment gateway
+          </li>
+          <li><i class="ti ti-check"></i>Cash payment with manual receipt</li>
+          <li><i class="ti ti-check"></i>Due reminder via SMS / WhatsApp</li>
+          <li><i class="ti ti-check"></i>Fee waiver & discount management</li>
+        </ul>
+      </div>
+      <div class="module-card core">
+        <div class="module-head">
+          <span class="module-name"
+            ><i class="ti ti-calendar-check" aria-hidden="true"></i>
+            Attendance</span
+          ><span class="badge badge-core">Core</span>
+        </div>
+        <ul class="feature-list">
+          <li>
+            <i class="ti ti-check"></i>Daily attendance per batch (mobile-first)
+          </li>
+          <li>
+            <i class="ti ti-check"></i>Automated SMS to guardian on absence
+          </li>
+          <li>
+            <i class="ti ti-check"></i>Monthly attendance report per student
+          </li>
+          <li>
+            <i class="ti ti-check"></i>Offline mode — sync when internet
+            available
+          </li>
+        </ul>
+      </div>
+      <div class="module-card core">
+        <div class="module-head">
+          <span class="module-name"
+            ><i class="ti ti-report-analytics" aria-hidden="true"></i> Exam &
+            results</span
+          ><span class="badge badge-core">Core</span>
+        </div>
+        <ul class="feature-list">
+          <li>
+            <i class="ti ti-check"></i>Class test, model test, final exam setup
+          </li>
+          <li><i class="ti ti-check"></i>Marks entry by teacher (mobile)</li>
+          <li><i class="ti ti-check"></i>Auto rank/position calculation</li>
+          <li>
+            <i class="ti ti-check"></i>Marksheet PDF generation (printable)
+          </li>
+          <li>
+            <i class="ti ti-check"></i>Guardian-viewable result via student
+            portal
+          </li>
+        </ul>
+      </div>
+      <div class="module-card addon">
+        <div class="module-head">
+          <span class="module-name"
+            ><i class="ti ti-device-mobile" aria-hidden="true"></i> Online class
+            integration</span
+          ><span class="badge badge-addon">Add-on</span>
+        </div>
+        <ul class="feature-list">
+          <li><i class="ti ti-check"></i>Zoom / Google Meet link per batch</li>
+          <li>
+            <i class="ti ti-check"></i>Recorded class upload & student access
+          </li>
+          <li><i class="ti ti-check"></i>Class schedule calendar</li>
+        </ul>
+      </div>
+      <div class="module-card addon">
+        <div class="module-head">
+          <span class="module-name"
+            ><i class="ti ti-speakerphone" aria-hidden="true"></i> Notice &
+            communication</span
+          ><span class="badge badge-addon">Add-on</span>
+        </div>
+        <ul class="feature-list">
+          <li><i class="ti ti-check"></i>Batch-wise notice board</li>
+          <li><i class="ti ti-check"></i>Bulk SMS to guardians</li>
+          <li><i class="ti ti-check"></i>Holiday / routine change alert</li>
+        </ul>
+      </div>
+      <div class="module-card unique">
+        <div class="module-head">
+          <span class="module-name"
+            ><i class="ti ti-star" aria-hidden="true"></i>
+            Coaching-specific</span
+          ><span class="badge badge-unique">Unique</span>
+        </div>
+        <ul class="feature-list">
+          <li>
+            <i class="ti ti-check"></i>SSC / HSC / Admission batch templates
+          </li>
+          <li><i class="ti ti-check"></i>Subject-wise teacher assignment</li>
+          <li><i class="ti ti-check"></i>Trial class management</li>
+          <li>
+            <i class="ti ti-check"></i>Student success board (board result
+            tracking)
+          </li>
+          <li>
+            <i class="ti ti-check"></i>Referral tracking (কোন ছাত্র কাকে এনেছে)
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="school" class="inst-panel">
+    <div class="panel-header">
+      <div class="panel-icon" style="background: #e6f1fb">
+        <i class="ti ti-building" style="color: #0c447c" aria-hidden="true"></i>
+      </div>
+      <div>
+        <p class="panel-title">School / College</p>
+        <p class="panel-sub">
+          Primary, secondary, higher secondary — larger contract, longer sales
+          cycle
+        </p>
+      </div>
+    </div>
+    <div class="modules-grid">
+      <div class="module-card core">
+        <div class="module-head">
+          <span class="module-name"
+            ><i class="ti ti-id-badge" aria-hidden="true"></i> Admission &
+            student records</span
+          ><span class="badge badge-core">Core</span>
+        </div>
+        <ul class="feature-list">
+          <li>
+            <i class="ti ti-check"></i>Online admission form with document
+            upload
+          </li>
+          <li><i class="ti ti-check"></i>Class & section assignment</li>
+          <li>
+            <i class="ti ti-check"></i>Student ID card generation (printable)
+          </li>
+          <li><i class="ti ti-check"></i>TC (transfer certificate) issuance</li>
+          <li><i class="ti ti-check"></i>Previous school record import</li>
+        </ul>
+      </div>
+      <div class="module-card core">
+        <div class="module-head">
+          <span class="module-name"
+            ><i class="ti ti-calendar" aria-hidden="true"></i> Class routine &
+            timetable</span
+          ><span class="badge badge-core">Core</span>
+        </div>
+        <ul class="feature-list">
+          <li><i class="ti ti-check"></i>Period-wise timetable builder</li>
+          <li><i class="ti ti-check"></i>Teacher conflict detection</li>
+          <li><i class="ti ti-check"></i>Substitute teacher assignment</li>
+          <li><i class="ti ti-check"></i>Printable routine for notice board</li>
+        </ul>
+      </div>
+      <div class="module-card core">
+        <div class="module-head">
+          <span class="module-name"
+            ><i class="ti ti-file-certificate" aria-hidden="true"></i> Exam &
+            NCTB results</span
+          ><span class="badge badge-core">Core</span>
+        </div>
+        <ul class="feature-list">
+          <li>
+            <i class="ti ti-check"></i>Half-yearly, annual, pre-test exam setup
+          </li>
+          <li><i class="ti ti-check"></i>NCTB GPA grading (A+, A, A-, B...)</li>
+          <li><i class="ti ti-check"></i>Board-format marksheet PDF</li>
+          <li><i class="ti ti-check"></i>Tabulation sheet for teachers</li>
+          <li><i class="ti ti-check"></i>Result SMS to guardian</li>
+        </ul>
+      </div>
+      <div class="module-card core">
+        <div class="module-head">
+          <span class="module-name"
+            ><i class="ti ti-users-group" aria-hidden="true"></i> Teacher
+            management</span
+          ><span class="badge badge-core">Core</span>
+        </div>
+        <ul class="feature-list">
+          <li>
+            <i class="ti ti-check"></i>Teacher profile, subject assignment
+          </li>
+          <li><i class="ti ti-check"></i>Teacher attendance</li>
+          <li><i class="ti ti-check"></i>Leave application & approval</li>
+          <li><i class="ti ti-check"></i>Salary sheet generation</li>
+        </ul>
+      </div>
+      <div class="module-card addon">
+        <div class="module-head">
+          <span class="module-name"
+            ><i class="ti ti-cash" aria-hidden="true"></i> Fee & accounts</span
+          ><span class="badge badge-addon">Add-on</span>
+        </div>
+        <ul class="feature-list">
+          <li>
+            <i class="ti ti-check"></i>Tuition, session fee, exam fee setup
+          </li>
+          <li><i class="ti ti-check"></i>Bkash / bank payment integration</li>
+          <li>
+            <i class="ti ti-check"></i>Waiver for freedom fighter / poor
+            students
+          </li>
+          <li><i class="ti ti-check"></i>Income-expense ledger</li>
+        </ul>
+      </div>
+      <div class="module-card unique">
+        <div class="module-head">
+          <span class="module-name"
+            ><i class="ti ti-star" aria-hidden="true"></i> School-specific</span
+          ><span class="badge badge-unique">Unique</span>
+        </div>
+        <ul class="feature-list">
+          <li><i class="ti ti-check"></i>Board exam admit card generation</li>
+          <li>
+            <i class="ti ti-check"></i>Seat plan for exam hall (auto-generate)
+          </li>
+          <li>
+            <i class="ti ti-check"></i>JSC / SSC / HSC result analysis dashboard
+          </li>
+          <li>
+            <i class="ti ti-check"></i>Library management (book issue/return)
+          </li>
+          <li><i class="ti ti-check"></i>Parent-teacher meeting scheduler</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="madrasha" class="inst-panel">
+    <div class="panel-header">
+      <div class="panel-icon" style="background: #eeedfe">
+        <i class="ti ti-book" style="color: #3c3489" aria-hidden="true"></i>
+      </div>
+      <div>
+        <p class="panel-title">Madrasha (Alia & Qawmi)</p>
+        <p class="panel-sub">
+          Completely underserved — zero BD competitors with Alia/Qawmi specific
+          features
+        </p>
+      </div>
+    </div>
+    <div class="modules-grid">
+      <div class="module-card core">
+        <div class="module-head">
+          <span class="module-name"
+            ><i class="ti ti-id-badge" aria-hidden="true"></i> Student
+            management</span
+          ><span class="badge badge-core">Core</span>
+        </div>
+        <ul class="feature-list">
+          <li>
+            <i class="ti ti-check"></i>Dakhil / Alim / Fazil / Kamil class setup
+          </li>
+          <li>
+            <i class="ti ti-check"></i>Qawmi — Hifz, Kitab, Dawra class support
+          </li>
+          <li>
+            <i class="ti ti-check"></i>Guardian info with mahram relationship
+            field
+          </li>
+          <li>
+            <i class="ti ti-check"></i>Boarding student vs day student tracking
+          </li>
+        </ul>
+      </div>
+      <div class="module-card core">
+        <div class="module-head">
+          <span class="module-name"
+            ><i class="ti ti-file-certificate" aria-hidden="true"></i> Alia
+            curriculum exam</span
+          ><span class="badge badge-core">Core</span>
+        </div>
+        <ul class="feature-list">
+          <li>
+            <i class="ti ti-check"></i>Bangladesh Madrasha Board grading system
+          </li>
+          <li>
+            <i class="ti ti-check"></i>Arabic subject marks (separate column)
+          </li>
+          <li><i class="ti ti-check"></i>Hifz evaluation with Juz tracking</li>
+          <li><i class="ti ti-check"></i>Dakhil board-format marksheet PDF</li>
+        </ul>
+      </div>
+      <div class="module-card unique">
+        <div class="module-head">
+          <span class="module-name"
+            ><i class="ti ti-star" aria-hidden="true"></i>
+            Madrasha-specific</span
+          ><span class="badge badge-unique">Unique</span>
+        </div>
+        <ul class="feature-list">
+          <li>
+            <i class="ti ti-check"></i>Islamic calendar (Hijri) alongside Bangla
+          </li>
+          <li><i class="ti ti-check"></i>Prayer time schedule display</li>
+          <li>
+            <i class="ti ti-check"></i>Boarding hostel room & meal management
+          </li>
+          <li><i class="ti ti-check"></i>Waqf / donation income tracking</li>
+          <li>
+            <i class="ti ti-check"></i>Arabic font support in all documents
+          </li>
+          <li>
+            <i class="ti ti-check"></i>Quran memorization progress tracker
+          </li>
+        </ul>
+      </div>
+      <div class="module-card addon">
+        <div class="module-head">
+          <span class="module-name"
+            ><i class="ti ti-cash" aria-hidden="true"></i> Fee management</span
+          ><span class="badge badge-addon">Add-on</span>
+        </div>
+        <ul class="feature-list">
+          <li>
+            <i class="ti ti-check"></i>Monthly fee with boarding/food fee split
+          </li>
+          <li>
+            <i class="ti ti-check"></i>Scholarship / free student tracking
+          </li>
+          <li><i class="ti ti-check"></i>Bkash payment for guardians</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="ielts" class="inst-panel">
+    <div class="panel-header">
+      <div class="panel-icon" style="background: #faeeda">
+        <i class="ti ti-language" style="color: #633806" aria-hidden="true"></i>
+      </div>
+      <div>
+        <p class="panel-title">IELTS / Spoken English / Language coaching</p>
+        <p class="panel-sub">
+          Highest ARPU segment — students pay ৳8,000–25,000 per course, willing
+          to pay for good software
+        </p>
+      </div>
+    </div>
+    <div class="modules-grid">
+      <div class="module-card core">
+        <div class="module-head">
+          <span class="module-name"
+            ><i class="ti ti-users" aria-hidden="true"></i> Batch &
+            enrollment</span
+          ><span class="badge badge-core">Core</span>
+        </div>
+        <ul class="feature-list">
+          <li>
+            <i class="ti ti-check"></i>Course-based enrollment (4-week, 8-week)
+          </li>
+          <li>
+            <i class="ti ti-check"></i>Level assessment score on enrollment
+          </li>
+          <li>
+            <i class="ti ti-check"></i>Class schedule (morning / evening shifts)
+          </li>
+          <li><i class="ti ti-check"></i>Waitlist management</li>
+        </ul>
+      </div>
+      <div class="module-card unique">
+        <div class="module-head">
+          <span class="module-name"
+            ><i class="ti ti-star" aria-hidden="true"></i> IELTS-specific</span
+          ><span class="badge badge-unique">Unique</span>
+        </div>
+        <ul class="feature-list">
+          <li>
+            <i class="ti ti-check"></i>Mock test builder (Reading, Listening,
+            Writing, Speaking)
+          </li>
+          <li>
+            <i class="ti ti-check"></i>Band score calculation (0.5 – 9.0 scale)
+          </li>
+          <li>
+            <i class="ti ti-check"></i>Speaking session booking with teacher
+          </li>
+          <li>
+            <i class="ti ti-check"></i>Student band progress chart over time
+          </li>
+          <li>
+            <i class="ti ti-check"></i>Certificate of completion PDF generation
+          </li>
+          <li>
+            <i class="ti ti-check"></i>IELTS registration deadline reminder
+          </li>
+        </ul>
+      </div>
+      <div class="module-card unique">
+        <div class="module-head">
+          <span class="module-name"
+            ><i class="ti ti-microphone" aria-hidden="true"></i> Spoken
+            English-specific</span
+          ><span class="badge badge-unique">Unique</span>
+        </div>
+        <ul class="feature-list">
+          <li>
+            <i class="ti ti-check"></i>Speaking evaluation rubric (fluency,
+            accuracy)
+          </li>
+          <li>
+            <i class="ti ti-check"></i>Weekly speaking assignment submission
+          </li>
+          <li>
+            <i class="ti ti-check"></i>Conversation club session management
+          </li>
+          <li>
+            <i class="ti ti-check"></i>Level badge system (Beginner → Advanced)
+          </li>
+        </ul>
+      </div>
+      <div class="module-card addon">
+        <div class="module-head">
+          <span class="module-name"
+            ><i class="ti ti-cash" aria-hidden="true"></i> Payments &
+            certificates</span
+          ><span class="badge badge-addon">Add-on</span>
+        </div>
+        <ul class="feature-list">
+          <li><i class="ti ti-check"></i>Course fee installment plan</li>
+          <li><i class="ti ti-check"></i>Bkash / card payment</li>
+          <li>
+            <i class="ti ti-check"></i>Branded certificate with QR verification
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="job" class="inst-panel">
+    <div class="panel-header">
+      <div class="panel-icon" style="background: #faece7">
+        <i
+          class="ti ti-briefcase"
+          style="color: #712b13"
+          aria-hidden="true"
+        ></i>
+      </div>
+      <div>
+        <p class="panel-title">Job coaching / BCS / Bank / Admission</p>
+        <p class="panel-sub">
+          Seasonal surge — BCS circular release হলে enrollment 3–5× বাড়ে
+        </p>
+      </div>
+    </div>
+    <div class="modules-grid">
+      <div class="module-card core">
+        <div class="module-head">
+          <span class="module-name"
+            ><i class="ti ti-list-check" aria-hidden="true"></i> MCQ exam
+            engine</span
+          ><span class="badge badge-core">Core</span>
+        </div>
+        <ul class="feature-list">
+          <li><i class="ti ti-check"></i>Question bank by subject & topic</li>
+          <li>
+            <i class="ti ti-check"></i>Timed MCQ test (BCS pattern — 100 MCQ /
+            100 min)
+          </li>
+          <li><i class="ti ti-check"></i>Negative marking option</li>
+          <li><i class="ti ti-check"></i>Auto-grading with instant result</li>
+          <li><i class="ti ti-check"></i>Wrong answer explanation</li>
+        </ul>
+      </div>
+      <div class="module-card unique">
+        <div class="module-head">
+          <span class="module-name"
+            ><i class="ti ti-trophy" aria-hidden="true"></i> Job
+            coaching-specific</span
+          ><span class="badge badge-unique">Unique</span>
+        </div>
+        <ul class="feature-list">
+          <li><i class="ti ti-check"></i>BCS / bank job circular tracker</li>
+          <li><i class="ti ti-check"></i>Batch leaderboard (merit position)</li>
+          <li>
+            <i class="ti ti-check"></i>Subject-wise weak area analysis per
+            student
+          </li>
+          <li><i class="ti ti-check"></i>Mock viva scheduling</li>
+          <li>
+            <i class="ti ti-check"></i>Govt job success board (past students)
+          </li>
+          <li>
+            <i class="ti ti-check"></i>Daily practice question push notification
+          </li>
+        </ul>
+      </div>
+      <div class="module-card addon">
+        <div class="module-head">
+          <span class="module-name"
+            ><i class="ti ti-book-upload" aria-hidden="true"></i> Study
+            material</span
+          ><span class="badge badge-addon">Add-on</span>
+        </div>
+        <ul class="feature-list">
+          <li><i class="ti ti-check"></i>PDF notes upload per topic</li>
+          <li><i class="ti ti-check"></i>Video class link per chapter</li>
+          <li><i class="ti ti-check"></i>Student download tracking</li>
+        </ul>
+      </div>
+      <div class="module-card addon">
+        <div class="module-head">
+          <span class="module-name"
+            ><i class="ti ti-cash" aria-hidden="true"></i> Enrollment &
+            fees</span
+          ><span class="badge badge-addon">Add-on</span>
+        </div>
+        <ul class="feature-list">
+          <li><i class="ti ti-check"></i>One-time course fee</li>
+          <li><i class="ti ti-check"></i>Promo code / referral discount</li>
+          <li><i class="ti ti-check"></i>Bkash installment option</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="platform" class="inst-panel">
+    <div class="panel-header">
+      <div class="panel-icon" style="background: #f1efe8">
+        <i
+          class="ti ti-layers-intersect"
+          style="color: #444441"
+          aria-hidden="true"
+        ></i>
+      </div>
+      <div>
+        <p class="panel-title">Platform core — সব institution এ থাকবে</p>
+        <p class="panel-sub">
+          এগুলো shared infrastructure — institution type বদলালেও এগুলো common
+        </p>
+      </div>
+    </div>
+    <div class="shared-section">
+      <p class="shared-title">
+        <i class="ti ti-user-circle" aria-hidden="true"></i> Role & access
+        management
+      </p>
+      <div class="shared-grid">
+        <div class="shared-item">
+          <i class="ti ti-crown" aria-hidden="true"></i>Super admin (owner)
+        </div>
+        <div class="shared-item">
+          <i class="ti ti-user-check" aria-hidden="true"></i>Admin / principal
+        </div>
+        <div class="shared-item">
+          <i class="ti ti-chalkboard" aria-hidden="true"></i>Teacher /
+          instructor
+        </div>
+        <div class="shared-item">
+          <i class="ti ti-user" aria-hidden="true"></i>Student portal
+        </div>
+        <div class="shared-item">
+          <i class="ti ti-heart-handshake" aria-hidden="true"></i>Guardian
+          portal
+        </div>
+        <div class="shared-item">
+          <i class="ti ti-lock" aria-hidden="true"></i>Granular permissions
+        </div>
+      </div>
+    </div>
+    <div class="shared-section">
+      <p class="shared-title">
+        <i class="ti ti-credit-card" aria-hidden="true"></i> Payment
+        infrastructure
+      </p>
+      <div class="shared-grid">
+        <div class="shared-item">
+          <i class="ti ti-wallet" aria-hidden="true"></i>Bkash API
+        </div>
+        <div class="shared-item">
+          <i class="ti ti-wallet" aria-hidden="true"></i>Nagad API
+        </div>
+        <div class="shared-item">
+          <i class="ti ti-wallet" aria-hidden="true"></i>Rocket / DBBL
+        </div>
+        <div class="shared-item">
+          <i class="ti ti-credit-card" aria-hidden="true"></i>Card (SSL Commerz)
+        </div>
+        <div class="shared-item">
+          <i class="ti ti-receipt" aria-hidden="true"></i>Manual receipt
+        </div>
+        <div class="shared-item">
+          <i class="ti ti-chart-pie" aria-hidden="true"></i>Revenue dashboard
+        </div>
+      </div>
+    </div>
+    <div class="shared-section">
+      <p class="shared-title">
+        <i class="ti ti-message-circle" aria-hidden="true"></i> Communication
+        layer
+      </p>
+      <div class="shared-grid">
+        <div class="shared-item">
+          <i class="ti ti-message" aria-hidden="true"></i>Bulk SMS (BD operator)
+        </div>
+        <div class="shared-item">
+          <i class="ti ti-brand-whatsapp" aria-hidden="true"></i>WhatsApp
+          notification
+        </div>
+        <div class="shared-item">
+          <i class="ti ti-bell" aria-hidden="true"></i>In-app push notification
+        </div>
+        <div class="shared-item">
+          <i class="ti ti-mail" aria-hidden="true"></i>Email (optional)
+        </div>
+      </div>
+    </div>
+    <div class="shared-section">
+      <p class="shared-title">
+        <i class="ti ti-chart-bar" aria-hidden="true"></i> Analytics & reporting
+      </p>
+      <div class="shared-grid">
+        <div class="shared-item">
+          <i class="ti ti-dashboard" aria-hidden="true"></i>Owner dashboard
+        </div>
+        <div class="shared-item">
+          <i class="ti ti-users" aria-hidden="true"></i>Student growth chart
+        </div>
+        <div class="shared-item">
+          <i class="ti ti-coin" aria-hidden="true"></i>Revenue vs collection
+        </div>
+        <div class="shared-item">
+          <i class="ti ti-file-analytics" aria-hidden="true"></i>Custom report
+          export
+        </div>
+        <div class="shared-item">
+          <i class="ti ti-download" aria-hidden="true"></i>Excel / PDF export
+        </div>
+      </div>
+    </div>
+    <div class="shared-section">
+      <p class="shared-title">
+        <i class="ti ti-device-mobile" aria-hidden="true"></i> Mobile & offline
+      </p>
+      <div class="shared-grid">
+        <div class="shared-item">
+          <i class="ti ti-device-mobile" aria-hidden="true"></i>Android app
+          (teacher)
+        </div>
+        <div class="shared-item">
+          <i class="ti ti-device-mobile" aria-hidden="true"></i>Android app
+          (student)
+        </div>
+        <div class="shared-item">
+          <i class="ti ti-wifi-off" aria-hidden="true"></i>Offline attendance
+          sync
+        </div>
+        <div class="shared-item">
+          <i class="ti ti-world" aria-hidden="true"></i>PWA web access
+        </div>
+      </div>
+    </div>
+    <div class="shared-section">
+      <p class="shared-title">
+        <i class="ti ti-settings" aria-hidden="true"></i> Onboarding &
+        customization
+      </p>
+      <div class="shared-grid">
+        <div class="shared-item">
+          <i class="ti ti-template" aria-hidden="true"></i>Institution type
+          selector
+        </div>
+        <div class="shared-item">
+          <i class="ti ti-palette" aria-hidden="true"></i>Logo & branding
+        </div>
+        <div class="shared-item">
+          <i class="ti ti-language" aria-hidden="true"></i>Bangla + English UI
+        </div>
+        <div class="shared-item">
+          <i class="ti ti-subdirectory-left" aria-hidden="true"></i>Custom
+          subdomain
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="next-btns">
+    <button
+      onclick="
+        sendPrompt(
+          'Pricing strategy Bangladesh এর জন্য কেমন হওয়া উচিত — freemium vs subscription model analyze করো',
+        )
+      "
+      style="font-size: 12px; padding: 7px 14px; cursor: pointer"
+    >
+      Pricing strategy ↗
+    </button>
+    <button
+      onclick="
+        sendPrompt(
+          'Tech stack কী হওয়া উচিত এই SaaS এর জন্য — BD context এ কোন stack best',
+        )
+      "
+      style="font-size: 12px; padding: 7px 14px; cursor: pointer"
+    >
+      Tech stack ↗
+    </button>
+    <button
+      onclick="
+        sendPrompt(
+          'MVP তে কোন features রাখবো আর কোনগুলো পরে করবো — coaching center দিয়ে শুরু করলে',
+        )
+      "
+      style="font-size: 12px; padding: 7px 14px; cursor: pointer"
+    >
+      MVP scope ↗
+    </button>
+  </div>
+</div>
+
+<script>
+  document.getElementById("tabs").addEventListener("click", function (e) {
+    const btn = e.target.closest(".tab-btn");
+    if (!btn) return;
+    const tab = btn.dataset.tab;
+    document
+      .querySelectorAll(".tab-btn")
+      .forEach((b) => b.classList.remove("active"));
+    document
+      .querySelectorAll(".inst-panel")
+      .forEach((p) => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById(tab).classList.add("active");
+  });
+</script>
