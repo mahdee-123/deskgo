@@ -1,0 +1,716 @@
+<style>
+  * {
+    box-sizing: border-box;
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+  }
+  .pain-card {
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-lg);
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .pain-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .pain-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 500;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .pain-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    margin: 0 0 3px;
+  }
+  .pain-sub {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    margin: 0;
+    line-height: 1.5;
+  }
+  .pain-meta {
+    margin-left: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .will-pay {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .priority {
+    font-size: 10px;
+    color: var(--color-text-tertiary);
+    white-space: nowrap;
+  }
+  .chevron {
+    font-size: 14px;
+    color: var(--color-text-tertiary);
+    transition: transform 0.2s;
+    margin-top: 6px;
+  }
+  .chevron.open {
+    transform: rotate(180deg);
+  }
+  .pain-body {
+    display: none;
+    border-top: 0.5px solid var(--color-border-tertiary);
+    padding: 14px 16px;
+  }
+  .pain-body.open {
+    display: block;
+  }
+  .problem-box {
+    background: var(--color-background-danger);
+    border-radius: var(--border-radius-md);
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: var(--color-text-danger);
+    display: flex;
+    gap: 8px;
+    line-height: 1.5;
+  }
+  .solution-box {
+    background: var(--color-background-success);
+    border-radius: var(--border-radius-md);
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: var(--color-text-success);
+    display: flex;
+    gap: 8px;
+    line-height: 1.5;
+  }
+  .features-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .feat-item {
+    background: var(--color-background-secondary);
+    border-radius: var(--border-radius-md);
+    padding: 8px 10px;
+    font-size: 12px;
+    color: var(--color-text-primary);
+    display: flex;
+    gap: 6px;
+    align-items: flex-start;
+  }
+  .feat-item i {
+    font-size: 14px;
+    color: var(--color-text-tertiary);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .quote {
+    font-style: italic;
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    border-left: 2px solid var(--color-border-secondary);
+    padding-left: 10px;
+    margin: 10px 0 0;
+    line-height: 1.6;
+  }
+  .section-label {
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--color-text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin: 0 0 8px;
+  }
+  .divider {
+    height: 0.5px;
+    background: var(--color-border-tertiary);
+    margin: 10px 0;
+  }
+  .summary-bar {
+    background: var(--color-background-secondary);
+    border-radius: var(--border-radius-lg);
+    padding: 14px 16px;
+    margin-bottom: 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .sbar-item {
+    text-align: center;
+  }
+  .sbar-val {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+  }
+  .sbar-lbl {
+    font-size: 11px;
+    color: var(--color-text-secondary);
+    margin-top: 2px;
+  }
+  .next-btns {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding-top: 12px;
+    border-top: 0.5px solid var(--color-border-tertiary);
+    margin-top: 4px;
+  }
+</style>
+
+<h2 class="sr-only">
+  Pay-willing features for Bangladesh coaching centers — ranked by owner pain
+  level and willingness to pay, with real problem scenarios and specific feature
+  solutions for each.
+</h2>
+
+<div style="padding: 1rem 0">
+  <div class="summary-bar">
+    <div class="sbar-item">
+      <div class="sbar-val">৳2,000–5,000</div>
+      <div class="sbar-lbl">Monthly owner হারাচ্ছে due collection miss এ</div>
+    </div>
+    <div class="sbar-item">
+      <div class="sbar-val">3–5 ঘন্টা</div>
+      <div class="sbar-lbl">প্রতিদিন admin কাজে নষ্ট হচ্ছে</div>
+    </div>
+    <div class="sbar-item">
+      <div class="sbar-val">৳800–2,500</div>
+      <div class="sbar-lbl">তারা pay করবে solution এর জন্য</div>
+    </div>
+  </div>
+
+  <div class="pain-card">
+    <div class="pain-head" onclick="tog(this)">
+      <div class="pain-num" style="background: #fcebeb; color: #791f1f">1</div>
+      <div style="flex: 1">
+        <p class="pain-title">টাকা তুলতে পারছে না — due tracker নেই</p>
+        <p class="pain-sub">
+          প্রতি মাসে ২০–৩০ জনের fee বাকি থাকে, কাকে কতটা বাকি মনে নেই
+        </p>
+      </div>
+      <div class="pain-meta">
+        <span class="will-pay" style="background: #e1f5ee; color: #085041"
+          >সবচেয়ে বেশি pay করবে</span
+        >
+        <span class="priority">Priority #1</span>
+      </div>
+      <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+    </div>
+    <div class="pain-body">
+      <div class="problem-box">
+        <i
+          class="ti ti-alert-circle"
+          style="font-size: 14px; flex-shrink: 0; margin-top: 1px"
+          aria-hidden="true"
+        ></i
+        ><span
+          >Udvash এর মতো বড় coaching ও manually খাতায় due লেখে। ছোট coaching এ
+          owner নিজেই cashier — মাস শেষে সে দেখতে পায় কতজন দেয়নি কিন্তু
+          লজ্জায় কাউকে বলতে পারে না।</span
+        >
+      </div>
+      <div class="solution-box">
+        <i
+          class="ti ti-check"
+          style="font-size: 14px; flex-shrink: 0; margin-top: 1px"
+          aria-hidden="true"
+        ></i
+        ><span
+          >Auto SMS reminder: "রাফি, এপ্রিল মাসের ৮০০ টাকা বাকি আছে। Bkash:
+          01XXXXXXXX" — owner কাউকে মুখে বলতে হয় না। System বলে।</span
+        >
+      </div>
+      <div class="section-label">Features যেগুলো এই problem solve করে</div>
+      <div class="features-list">
+        <div class="feat-item">
+          <i class="ti ti-cash" aria-hidden="true"></i>প্রতি student এর due
+          balance dashboard
+        </div>
+        <div class="feat-item">
+          <i class="ti ti-message" aria-hidden="true"></i>Auto SMS reminder (7
+          দিন আগে + due date)
+        </div>
+        <div class="feat-item">
+          <i class="ti ti-wallet" aria-hidden="true"></i>Bkash/Nagad link সহ
+          payment SMS
+        </div>
+        <div class="feat-item">
+          <i class="ti ti-receipt" aria-hidden="true"></i>Payment confirm হলে
+          auto receipt SMS
+        </div>
+        <div class="feat-item">
+          <i class="ti ti-chart-bar" aria-hidden="true"></i>Monthly collection
+          report (কত এলো, কত বাকি)
+        </div>
+        <div class="feat-item">
+          <i class="ti ti-clock" aria-hidden="true"></i>Overdue 30+ দিন হলে
+          guardian কে alert
+        </div>
+      </div>
+      <p class="quote">
+        "আমি নিজে গিয়ে বলতে পারি না। System থেকে SMS গেলে ছাত্র নিজেই দিয়ে
+        দেয়।" — typical Sylhet coaching owner
+      </p>
+    </div>
+  </div>
+
+  <div class="pain-card">
+    <div class="pain-head" onclick="tog(this)">
+      <div class="pain-num" style="background: #fcebeb; color: #791f1f">2</div>
+      <div style="flex: 1">
+        <p class="pain-title">Guardian complaint — সন্তান আসছে কিনা জানে না</p>
+        <p class="pain-sub">
+          বাচ্চা coaching ছেড়ে বাইরে থাকে, guardian জানেই না — বড় problem
+        </p>
+      </div>
+      <div class="pain-meta">
+        <span class="will-pay" style="background: #e1f5ee; color: #085041"
+          >এর জন্য আলাদা pay করবে</span
+        >
+        <span class="priority">Priority #2</span>
+      </div>
+      <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+    </div>
+    <div class="pain-body">
+      <div class="problem-box">
+        <i
+          class="ti ti-alert-circle"
+          style="font-size: 14px; flex-shrink: 0; margin-top: 1px"
+          aria-hidden="true"
+        ></i
+        ><span
+          >একজন guardian ফোন করে বলল "আমার ছেলে coaching এ আসছে তো?" — owner
+          ঘাবড়ে গেল, খাতা খুঁজে দেখল সেদিন অনুপস্থিত। এই ধরনের ঘটনা reputation
+          নষ্ট করে।</span
+        >
+      </div>
+      <div class="solution-box">
+        <i
+          class="ti ti-check"
+          style="font-size: 14px; flex-shrink: 0; margin-top: 1px"
+          aria-hidden="true"
+        ></i
+        ><span
+          >Teacher attendance নিলে সাথে সাথে guardian এর ফোনে SMS: "রাফি আজ
+          ক্লাসে উপস্থিত ছিল।" Absent হলে: "রাফি আজ অনুপস্থিত — অভিভাবক যোগাযোগ
+          করুন।"</span
+        >
+      </div>
+      <div class="section-label">Features</div>
+      <div class="features-list">
+        <div class="feat-item">
+          <i class="ti ti-calendar-check" aria-hidden="true"></i>Mobile
+          attendance (teacher phone থেকে)
+        </div>
+        <div class="feat-item">
+          <i class="ti ti-message" aria-hidden="true"></i>Absent SMS to guardian
+          — same day
+        </div>
+        <div class="feat-item">
+          <i class="ti ti-chart-pie" aria-hidden="true"></i>Monthly attendance %
+          per student
+        </div>
+        <div class="feat-item">
+          <i class="ti ti-wifi-off" aria-hidden="true"></i>Offline mode —
+          internet ছাড়াও কাজ করে
+        </div>
+      </div>
+      <p class="quote">
+        "Guardian SMS দিলে parent রা খুশি। তারা coaching কে বিশ্বাস করে। নতুন
+        student আনে।"
+      </p>
+    </div>
+  </div>
+
+  <div class="pain-card">
+    <div class="pain-head" onclick="tog(this)">
+      <div class="pain-num" style="background: #faeeda; color: #633806">3</div>
+      <div style="flex: 1">
+        <p class="pain-title">Result SMS পাঠাতে সারারাত লাগে</p>
+        <p class="pain-sub">
+          Model test শেষে marks Excel এ, তারপর manually SMS — nightmare
+        </p>
+      </div>
+      <div class="pain-meta">
+        <span class="will-pay" style="background: #e6f1fb; color: #0c447c"
+          >strongly pay করবে</span
+        >
+        <span class="priority">Priority #3</span>
+      </div>
+      <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+    </div>
+    <div class="pain-body">
+      <div class="problem-box">
+        <i
+          class="ti ti-alert-circle"
+          style="font-size: 14px; flex-shrink: 0; margin-top: 1px"
+          aria-hidden="true"
+        ></i
+        ><span
+          >Ambition এর একজন teacher বলেছিলেন model test এর পর ৮০ জনের result SMS
+          পাঠাতে রাত ২টা বাজে। Excel এ marks ঢুকিয়ে, rank বের করে, তারপর একটা
+          একটা করে copy-paste করে SMS।</span
+        >
+      </div>
+      <div class="solution-box">
+        <i
+          class="ti ti-check"
+          style="font-size: 14px; flex-shrink: 0; margin-top: 1px"
+          aria-hidden="true"
+        ></i
+        ><span
+          >Marks enter করো → system auto rank করে → bulk SMS যায় সবার ফোনে:
+          "রাফি, তোমার rank: 5/80, marks: 72/100। পরের exam: ১৫ মে।" — ৫ মিনিটে
+          শেষ।</span
+        >
+      </div>
+      <div class="section-label">Features</div>
+      <div class="features-list">
+        <div class="feat-item">
+          <i class="ti ti-pencil" aria-hidden="true"></i>Mobile থেকে marks entry
+        </div>
+        <div class="feat-item">
+          <i class="ti ti-trophy" aria-hidden="true"></i>Auto rank calculation
+        </div>
+        <div class="feat-item">
+          <i class="ti ti-send" aria-hidden="true"></i>Bulk result SMS — ১ click
+          এ
+        </div>
+        <div class="feat-item">
+          <i class="ti ti-file-certificate" aria-hidden="true"></i>Marksheet PDF
+          (printable)
+        </div>
+        <div class="feat-item">
+          <i class="ti ti-chart-line" aria-hidden="true"></i>Student progress
+          over exams
+        </div>
+      </div>
+      <p class="quote">
+        "Result SMS পাঠাতে পারলে parents আরও খুশি। Enrollment বাড়ে।"
+      </p>
+    </div>
+  </div>
+
+  <div class="pain-card">
+    <div class="pain-head" onclick="tog(this)">
+      <div class="pain-num" style="background: #faeeda; color: #633806">4</div>
+      <div style="flex: 1">
+        <p class="pain-title">Student data এলোমেলো — কে কোন batch এ মনে নেই</p>
+        <p class="pain-sub">
+          ছাত্র বাড়লে খাতায় manage হয় না, phone number খুঁজে পাওয়া যায় না
+        </p>
+      </div>
+      <div class="pain-meta">
+        <span class="will-pay" style="background: #e6f1fb; color: #0c447c"
+          >pay করবে</span
+        >
+        <span class="priority">Priority #4</span>
+      </div>
+      <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+    </div>
+    <div class="pain-body">
+      <div class="problem-box">
+        <i
+          class="ti ti-alert-circle"
+          style="font-size: 14px; flex-shrink: 0; margin-top: 1px"
+          aria-hidden="true"
+        ></i
+        ><span
+          >30 জনের coaching এ হয়তো manage হয়। ১০০ পার হলেই chaos। কোন ছাত্র
+          কোন batch এ, guardian কার number, কতদিন ধরে পড়ছে — সব মাথায় রাখা
+          সম্ভব না।</span
+        >
+      </div>
+      <div class="solution-box">
+        <i
+          class="ti ti-check"
+          style="font-size: 14px; flex-shrink: 0; margin-top: 1px"
+          aria-hidden="true"
+        ></i
+        ><span
+          >এক জায়গায় সব — student search করো, তার batch, fee history,
+          attendance, result সব দেখা যাবে। ৩ সেকেন্ডে।</span
+        >
+      </div>
+      <div class="section-label">Features</div>
+      <div class="features-list">
+        <div class="feat-item">
+          <i class="ti ti-search" aria-hidden="true"></i>Student quick search
+          (name/phone)
+        </div>
+        <div class="feat-item">
+          <i class="ti ti-users" aria-hidden="true"></i>Batch-wise student list
+        </div>
+        <div class="feat-item">
+          <i class="ti ti-user-plus" aria-hidden="true"></i>Easy enrollment form
+          (2 মিনিটে)
+        </div>
+        <div class="feat-item">
+          <i class="ti ti-id-badge" aria-hidden="true"></i>Student ID card print
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pain-card">
+    <div class="pain-head" onclick="tog(this)">
+      <div class="pain-num" style="background: #eeedfe; color: #3c3489">5</div>
+      <div style="flex: 1">
+        <p class="pain-title">Owner বুঝতে পারে না মাসে আসলে কত টাকা এলো</p>
+        <p class="pain-sub">
+          Income কত, expense কত, profit কত — clear picture নেই
+        </p>
+      </div>
+      <div class="pain-meta">
+        <span class="will-pay" style="background: #e6f1fb; color: #0c447c"
+          >pay করবে</span
+        >
+        <span class="priority">Priority #5</span>
+      </div>
+      <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+    </div>
+    <div class="pain-body">
+      <div class="problem-box">
+        <i
+          class="ti ti-alert-circle"
+          style="font-size: 14px; flex-shrink: 0; margin-top: 1px"
+          aria-hidden="true"
+        ></i
+        ><span
+          >অনেক coaching owner জানে না তার coaching profitable কিনা। Cash আসে,
+          cash যায়। মাস শেষে হাতে কিছু থাকে না — কেন সেটা বুঝতে পারে না।</span
+        >
+      </div>
+      <div class="solution-box">
+        <i
+          class="ti ti-check"
+          style="font-size: 14px; flex-shrink: 0; margin-top: 1px"
+          aria-hidden="true"
+        ></i
+        ><span
+          >Dashboard এ দেখাবে: এই মাসে collected ৳45,000, due ৳8,000, teacher
+          salary ৳22,000, net profit ৳23,000। Owner টা business এর মতো run করতে
+          পারবে।</span
+        >
+      </div>
+      <div class="section-label">Features</div>
+      <div class="features-list">
+        <div class="feat-item">
+          <i class="ti ti-dashboard" aria-hidden="true"></i>Owner dashboard — সব
+          এক screen এ
+        </div>
+        <div class="feat-item">
+          <i class="ti ti-coin" aria-hidden="true"></i>Monthly income vs expense
+        </div>
+        <div class="feat-item">
+          <i class="ti ti-users-group" aria-hidden="true"></i>Teacher salary
+          tracker
+        </div>
+        <div class="feat-item">
+          <i class="ti ti-download" aria-hidden="true"></i>Excel/PDF report
+          export
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pain-card">
+    <div class="pain-head" onclick="tog(this)">
+      <div class="pain-num" style="background: #eeedfe; color: #3c3489">6</div>
+      <div style="flex: 1">
+        <p class="pain-title">
+          Notice দিতে গেলে সবাইকে আলাদা WhatsApp করতে হয়
+        </p>
+        <p class="pain-sub">
+          Holiday, routine change, exam date — প্রতিবার manually পাঠাতে হয়
+        </p>
+      </div>
+      <div class="pain-meta">
+        <span class="will-pay" style="background: #eeedfe; color: #3c3489"
+          >nice-to-have</span
+        >
+        <span class="priority">Priority #6</span>
+      </div>
+      <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+    </div>
+    <div class="pain-body">
+      <div class="problem-box">
+        <i
+          class="ti ti-alert-circle"
+          style="font-size: 14px; flex-shrink: 0; margin-top: 1px"
+          aria-hidden="true"
+        ></i
+        ><span
+          >Coaching এর এক WhatsApp group এ ১৫০ জন। কেউ message দেখে, কেউ দেখে
+          না। পরে "আমাকে বলেনি" complaint আসে।</span
+        >
+      </div>
+      <div class="solution-box">
+        <i
+          class="ti ti-check"
+          style="font-size: 14px; flex-shrink: 0; margin-top: 1px"
+          aria-hidden="true"
+        ></i
+        ><span
+          >একটা notice লেখো → সব batch কে একসাথে SMS। কেউ বলতে পারবে না জানি
+          না।</span
+        >
+      </div>
+      <div class="section-label">Features</div>
+      <div class="features-list">
+        <div class="feat-item">
+          <i class="ti ti-speakerphone" aria-hidden="true"></i>Bulk notice SMS —
+          batch filter করে
+        </div>
+        <div class="feat-item">
+          <i class="ti ti-bell" aria-hidden="true"></i>App push notification
+        </div>
+        <div class="feat-item">
+          <i class="ti ti-calendar-event" aria-hidden="true"></i>Exam schedule
+          notice
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div
+    style="
+      background: var(--color-background-secondary);
+      border-radius: var(--border-radius-lg);
+      padding: 14px 16px;
+      margin-bottom: 1.5rem;
+    "
+  >
+    <div
+      style="
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--color-text-primary);
+        margin-bottom: 10px;
+      "
+    >
+      Killer feature — যেটা দিলে চলে যাবে না
+    </div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px">
+      <div
+        style="
+          background: var(--color-background-primary);
+          border: 0.5px solid var(--color-border-tertiary);
+          border-radius: var(--border-radius-md);
+          padding: 10px 12px;
+        "
+      >
+        <div
+          style="
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--color-text-primary);
+            margin-bottom: 4px;
+          "
+        >
+          <i
+            class="ti ti-trophy"
+            style="font-size: 13px; margin-right: 4px"
+            aria-hidden="true"
+          ></i
+          >Success board
+        </div>
+        <div style="font-size: 11px; color: var(--color-text-secondary)">
+          "আমাদের ছাত্র XYZ SUST এ chance পেয়েছে" — public board। Enrollment এর
+          জন্য এটাই সবচেয়ে powerful marketing। Owner এটা নিজে থেকেই দেখাতে
+          চাইবে।
+        </div>
+      </div>
+      <div
+        style="
+          background: var(--color-background-primary);
+          border: 0.5px solid var(--color-border-tertiary);
+          border-radius: var(--border-radius-md);
+          padding: 10px 12px;
+        "
+      >
+        <div
+          style="
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--color-text-primary);
+            margin-bottom: 4px;
+          "
+        >
+          <i
+            class="ti ti-link"
+            aria-hidden="true"
+            style="font-size: 13px; margin-right: 4px"
+          ></i
+          >Coaching mini-website
+        </div>
+        <div style="font-size: 11px; color: var(--color-text-secondary)">
+          yourcoaching.edumgt.com.bd — নিজের subdomain এ landing page। Address,
+          batch info, online enrollment। Owner এর prestige বাড়ে — paid থাকার
+          বড় কারণ।
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="next-btns">
+    <button
+      onclick="
+        sendPrompt(
+          'এই features গুলো দিয়ে pricing tier কেমন হওয়া উচিত — কোন plan এ কী থাকবে',
+        )
+      "
+      style="font-size: 12px; padding: 7px 14px; cursor: pointer"
+    >
+      Pricing tiers বানাও ↗
+    </button>
+    <button
+      onclick="
+        sendPrompt(
+          'MVP তে কোন features রাখবো আর কোনগুলো পরে করবো — coaching center দিয়ে শুরু করলে',
+        )
+      "
+      style="font-size: 12px; padding: 7px 14px; cursor: pointer"
+    >
+      MVP scope ↗
+    </button>
+  </div>
+</div>
+
+<script>
+  function tog(head) {
+    const body = head.nextElementSibling;
+    const chev = head.querySelector(".chevron");
+    const open = body.classList.toggle("open");
+    chev.classList.toggle("open", open);
+  }
+  document.querySelectorAll(".pain-head")[0].click();
+</script>
